@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creator &amp; Brand Outreach Helper · AI Connect demo</title>
+  <meta name="description" content="A static demo that turns a short brief into ready-made prompts for captions, outreach pitches, a weekly content calendar and comment replies, answered by the visitor's own AI through TensorPass AI Connect." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1b2f'/%3E%3Cpath d='M18 42 30 16h6L24 42z' fill='%23ff7a59'/%3E%3Ccircle cx='42' cy='38' r='8' fill='%23ffd166'/%3E%3C/svg%3E" />
+
+  <!-- AI Connect Web Components: one script tag from npm via jsDelivr defines <aiconnect-chat>. No API key. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span> Creator &amp; Brand Outreach Helper</a>
+      <nav class="top-nav" aria-label="Page">
+        <a href="#builder">Prompt builder</a>
+        <a href="#chat">AI chat</a>
+        <a href="https://github.com/tensorpass/aiconnect" rel="noopener">AI Connect on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="eyebrow">Demo built with TensorPass AI Connect</p>
+      <h1>From a one-line brief to captions, pitches and a week of content.</h1>
+      <p class="lead">
+        Fill in the brand, the product, the platform and the tone, pick a task, and this page writes a
+        ready-made prompt for you. Put it in the AI chat, or copy it, and your own AI drafts the result.
+      </p>
+      <p class="wallet-note">
+        <strong>Where the answers come from:</strong> the chat runs on <em>your own</em> AI account (ChatGPT,
+        Claude, Gemini, OpenRouter and others) through the
+        <a href="https://tensorpass.app/wallet" rel="noopener">AI Wallet</a> browser extension or the TensorPass app.
+        Without the extension you can sign in to OpenRouter from the chat. This page has no API key and stores nothing.
+      </p>
+    </section>
+
+    <section id="builder" class="wrap grid">
+      <!-- Step 1: the brief -->
+      <form id="brief" class="card" autocomplete="off">
+        <h2><span class="step">1</span> Your brief</h2>
+
+        <div class="row two">
+          <label>Brand
+            <input id="brand" name="brand" type="text" placeholder="e.g. Lumière Skincare" maxlength="80" />
+          </label>
+          <label>Product or campaign
+            <input id="product" name="product" type="text" placeholder="e.g. Vitamin C serum, winter launch" maxlength="120" />
+          </label>
+        </div>
+
+        <fieldset class="chips">
+          <legend>Platform</legend>
+          <label class="chip"><input type="radio" name="platform" value="Instagram" checked /><span>Instagram</span></label>
+          <label class="chip"><input type="radio" name="platform" value="TikTok" /><span>TikTok</span></label>
+          <label class="chip"><input type="radio" name="platform" value="LinkedIn" /><span>LinkedIn</span></label>
+        </fieldset>
+
+        <fieldset class="chips">
+          <legend>Tone</legend>
+          <label class="chip"><input type="radio" name="tone" value="friendly and warm" checked /><span>Friendly</span></label>
+          <label class="chip"><input type="radio" name="tone" value="playful and witty" /><span>Playful</span></label>
+          <label class="chip"><input type="radio" name="tone" value="professional and confident" /><span>Professional</span></label>
+          <label class="chip"><input type="radio" name="tone" value="luxurious and refined" /><span>Luxurious</span></label>
+          <label class="chip"><input type="radio" name="tone" value="bold and energetic" /><span>Bold</span></label>
+        </fieldset>
+
+        <div class="row two">
+          <label>Audience <span class="opt">(optional)</span>
+            <input id="audience" name="audience" type="text" placeholder="e.g. women 25–40 who care about clean beauty" maxlength="140" />
+          </label>
+          <label>Language of the output
+            <select id="language" name="language">
+              <option>English</option>
+              <option>Polish</option>
+              <option>German</option>
+              <option>French</option>
+              <option>Spanish</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Anything else <span class="opt">(optional: key message, offer, a comment to reply to…)</span>
+          <textarea id="details" name="details" rows="3" maxlength="1200" placeholder="e.g. 20% launch discount with code GLOW20 until Sunday. A follower asked: “Is it good for sensitive skin?”"></textarea>
+        </label>
+      </form>
+
+      <!-- Step 2: the task and the prompt -->
+      <div class="card">
+        <h2><span class="step">2</span> Pick a task</h2>
+        <div class="presets" role="group" aria-label="Prompt presets">
+          <button type="button" class="preset" data-preset="captions" aria-pressed="true">
+            <span class="preset-icon" aria-hidden="true">✍️</span>
+            <span><strong>Post captions + hashtags</strong><small>3 caption options with a hook, CTA and hashtags</small></span>
+          </button>
+          <button type="button" class="preset" data-preset="pitch" aria-pressed="false">
+            <span class="preset-icon" aria-hidden="true">🤝</span>
+            <span><strong>Brand outreach / collab pitch</strong><small>A short email from a creator to the brand</small></span>
+          </button>
+          <button type="button" class="preset" data-preset="calendar" aria-pressed="false">
+            <span class="preset-icon" aria-hidden="true">🗓️</span>
+            <span><strong>Content calendar, one week</strong><small>7 days of post ideas in a table</small></span>
+          </button>
+          <button type="button" class="preset" data-preset="replies" aria-pressed="false">
+            <span class="preset-icon" aria-hidden="true">💬</span>
+            <span><strong>Replies to comments &amp; DMs</strong><small>Warm, on-brand answers, incl. tricky ones</small></span>
+          </button>
+        </div>
+
+        <h2 class="prompt-title"><span class="step">3</span> Your prompt</h2>
+        <label class="sr-only" for="prompt">Generated prompt</label>
+        <textarea id="prompt" class="prompt" rows="12" spellcheck="false"></textarea>
+        <p class="hint">You can edit the prompt before you use it. Changing the brief or the task writes it again.</p>
+
+        <div class="actions">
+          <button type="button" id="use" class="btn primary">Put in the AI chat</button>
+          <button type="button" id="copy" class="btn">Copy prompt</button>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat" class="wrap chat-section">
+      <div class="chat-head">
+        <h2>AI chat</h2>
+        <p>
+          Connect your AI account once in the chat, then send the prompt. Answers come from your own AI account
+          via AI Wallet, so nothing is billed to this site. Follow-up messages work too, for example
+          “make it shorter” or “give me 3 more hashtags”.
+        </p>
+      </div>
+      <aiconnect-chat
+        id="aic"
+        variant="inline"
+        heading="Creator &amp; brand assistant"
+        intro="Paste or put a prompt from the builder above here, connect your AI and send it."
+        placeholder="Paste your prompt or ask a follow-up…"
+        system="You are an experienced social media and creator partnerships manager. You help brands and creators with post captions and hashtags, outreach and collaboration pitch emails, weekly content calendars, and replies to comments and DMs. Follow the platform, tone, audience and language given in the request. Write in a natural human voice, keep claims realistic, and never invent statistics, follower numbers, prices or facts that were not given; use a clearly marked placeholder like [your follower count] instead. Format with short paragraphs, lists or tables where that helps. Answer in the language the request asks for."
+        suggestions='["Give me 5 TikTok hook ideas for a skincare launch", "Write a polite follow-up to a brand that has not replied", "How should a brand reply to a negative comment?"]'
+        credit>
+      </aiconnect-chat>
+      <noscript><p class="wallet-note">This demo needs JavaScript to build prompts and to show the AI Connect chat.</p></noscript>
+    </section>
+
+    <section class="wrap how">
+      <h2>How it works</h2>
+      <ol class="how-grid">
+        <li><strong>Describe the brief.</strong> Brand, product, platform, tone and any extras.</li>
+        <li><strong>Choose a task.</strong> Captions, a pitch email, a weekly calendar or comment replies.</li>
+        <li><strong>Use the prompt.</strong> Put it in the AI Connect chat or copy it, then send it.</li>
+        <li><strong>Your AI answers.</strong> Through AI Wallet on your own AI account; review and edit before posting.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p>Demo by Szymon Lis · Built with <a href="https://github.com/tensorpass/aiconnect" rel="noopener">TensorPass AI Connect</a> (Apache-2.0) · Not affiliated with TensorPass.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
